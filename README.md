@@ -1,8 +1,16 @@
 # Amiga603-Updates
 
-**Update603 0.6 alpha** · [Volledig pakket](https://raw.githubusercontent.com/kampsrick6-a11y/Amiga603-Updates/main/v1/Update603-0.6.zip) · [Losse downloader](https://raw.githubusercontent.com/kampsrick6-a11y/Amiga603-Updates/main/U603)
+[Control603 0.2 voor OS4](test/Control603-0.2/Control603-0.2.zip) · [Studio 3.4 firmwaremodule voor Windows](test/Studio34/AmiPi603-Studio-3.4-PAL.zip)
 
-In 0.3, 0.4 of 0.5 kies je GitHub → Update603 → Download ZIP → Bevestigen. Open RAM:Update603-0.6.zip met UnArc. Pak uit naast de oude installatie en open de nieuwe Update603. De 0.6-map heeft een eigen Programmas-map. Bewaar je oude map met back-ups.
+Control603 bevat Update603 0.7, Joy603 0.2, JoyCheck2 2.2 en Meter603 0.4.2. Lees eerst de [testinstructies](test/Control603-0.2/LeesMij.txt). Voor PAL 0.2.6 zijn de bootbestanden en de OS4-drivers twee aparte stappen. Test op een reservekaart met een goede back-up. Zie de [Studio-handleiding](test/Studio34/LeesMij34.txt).
+
+**Update603 0.7 alpha** · [Volledig pakket](https://raw.githubusercontent.com/kampsrick6-a11y/Amiga603-Updates/main/v1/Update603-0.7.zip) · [Losse downloader](https://raw.githubusercontent.com/kampsrick6-a11y/Amiga603-Updates/main/U603)
+
+In 0.3, 0.4 of 0.5 kies je GitHub → Update603 → Download ZIP → Bevestigen. Open RAM:Update603-0.7.zip met UnArc. Pak uit naast de oude installatie en open de nieuwe Update603. De 0.7-map heeft een eigen Programmas-map. Bewaar je oude map met back-ups.
+
+### Nieuw in 0.7
+
+Kies **Lokaal** voor de meegeleverde pakketten. Als de online catalogus niet bereikbaar is, zoekt de updater de lokale catalogus. Gebruik **GitHub** om opnieuw te verbinden.
 
 ### Nieuw in 0.6
 
@@ -10,7 +18,7 @@ Klik op **Alles** om categorieën te wisselen. **Info** toont versienotities en 
 
 Vanaf de volledige 0.6 kun je na **Download ZIP** ook **Naast installeren** kiezen. Update603 controleert de ZIP in RAM: opnieuw en plaatst de nieuwe executable met versienummer naast de huidige. Sluit de oude versie en open het nieuwe icoon. Beide delen dezelfde map Programmas. Voor extra bestanden pak je de hele ZIP apart uit met UnArc.
 
-### Joy603 Mapper 0.1 · A1200 Classic
+### Joy603 Mapper 0.2 · A1200 Classic
 
 Kies in 0.5 of 0.6 **GitHub → Joy603 → Installeren → Bevestigen**. Sluit JoyCheck en kies Starten. Test de twee knoppen, druk op F1 en laat de stick los. Kies in Hurrican de venstermodus met toetsenbordbediening. S wisselt de knoppen, A bedient autovuur. Lees Joy603.txt in de ZIP voor de beperkingen. Dit is een experimentele mapper voor Hurrican. Testen op echte hardware is nog nodig.
 

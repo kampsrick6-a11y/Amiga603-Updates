@@ -1,0 +1,75 @@
+AmiPi603 Studio 3.4   /   Windows   /   PAL 0.2.6   /   testuitgave
+
+Uitpakken op de laptop. Start met Start34.cmd. Vereist Python 3.12 of nieuwer
+met Tk en de Windows Python Launcher, zoals Studio 3.3. Geen pip nodig.
+
+Los gebruikt opent deze versie het firmwarevenster. Voor de complete Studio
+kopieer de INHOUD van de map Studio34 naast Studio.py in een uitgepakte
+Studio 3.3. Laat de oude bestanden staan. Start34.cmd gebruikt de nieuwe
+firmwaremodule. Start.cmd blijft de oude 3.3 openen. De oude module kent
+0.2.6 niet en mag niet gebruikt worden om een 0.2.6-kaart bij te werken.
+
+1   Eerst zonder kaart
+Klik Controleer online om alleen de officiele 0.2.6 PAL-release op te
+halen. Of open de originele AmiPi603-0.2.6-pal.zip via Lokale ZIP.
+De controlesom moet overeenkomen met de geteste uitgave. De knop
+Driverpakket opent de lokale map van Drivers026.zip. Er is geen
+verbinding met je Amiga nodig. De ZIP bevat drivers en het officiele
+installatiescript. Geen eigen ROM, config.txt of wifi-gegevens.
+Bewaar dit pakket voor de volgende stap. Gebruik het alleen op je Amiga.
+
+2   Firmware op de reservekaart
+Wacht tot de volledige imageback-up klaar is. Sluit USBImager. Laat de
+hoofdkaart veilig apart liggen. Plaats de reservekaart en scan opnieuw.
+Controleer letter, label en firmwareversie. Klonen kunnen hetzelfde
+serienummer hebben. Werk alleen met de bedoelde kaart in de lezer.
+Gebruik Controleer online of Lokale ZIP. Onbekende firmware wordt geweigerd.
+0.2.4 en 0.2.5 op de geteste PAL-indeling vereisen vaak alleen een andere
+AmiPi603.img. De overlay en minirom worden ook vergeleken. De bestaande
+Kickstart, wifi-payload en config.txt blijven behouden.
+Controleer de lijst met wijzigingen voordat je Stap 1 bevestigt.
+Studio bewaart de vier bootbestanden in een privemap onder
+%LOCALAPPDATA%\AmiPi603-Studio\Backups en vergelijkt de geschreven kopie.
+Dit is geen volledige image en verandert de OS4-drivers niet. Stop niet
+tijdens het schrijven. Een stroomonderbreking kan herstel op de pc vereisen.
+Studio gebruikt een eigen herstelpunt op de laptop, geen .prev-bestanden.
+Verwijder de kaart veilig, plaats deze in de uitgeschakelde Amiga en start.
+
+3   Drivers op de Amiga
+Pak Drivers026.zip uit op Work: met UnArc. Open de Shell in Drivers026.
+Voer het officiele script uit
+  Execute Update-AmiPi603
+Controleer op kopieerfouten. Het script bewaart bij de eerste installatie
+een kopie in SYS:AmiPi603-backup/. Deze kan ouder zijn dan de vorige versie.
+Schakel de Amiga helemaal uit, wacht even en schakel weer in.
+  Version amigappc-sd.device
+Verwacht 1.6. Test dan pas toegang tot AMIPI603: en ethernet. Een bestaande
+wifi-configuratie schakelt niet vanzelf over op ethernet. Een netwerkadres
+en een werkende route zijn nodig. Een brandend lampje is geen DHCP-test.
+
+4   Controleren zonder te schrijven
+SD-driver lezen controleert bij integratie de bestanden op DH0 van de in
+Studio geopende OS4-bronnen. Een bestand op de kaart is geen bewijs van
+de geladen versie. Zonder open image kun je een los driverbestand of
+het SD603-N.txt rapport van Control603 0.2 op de laptop kiezen. Let op de
+bron van je rapport. De app koppelt een rapport niet aan een kaart.
+Herstellen via Studio is alleen voor de bootset. Stem daarna ook de
+drivers af op de herstelde firmware. Gebruik bij twijfel je hele image.
+
+Tests voor ontwikkelaars
+  py -3 test34.py
+  py -3 gui34.py
+  py -3 check26.py
+De laatste test gebruikt GitHub. Alle drie werken met tijdelijke mappen.
+Het schrijven op een echte SD-kaart en opstarten op jouw A1200 zijn niet
+getest. Test eerst op de reservekaart. Gebruik geen andere PAL-versies
+of NTSC-archieven voor deze upgrade.
+
+Officiele documentatie
+https://github.com/itk80/AmiPi603/blob/v0.2.6/docs/INSTALL.md
+https://github.com/itk80/AmiPi603/blob/v0.2.6/docs/RELEASE.md
+https://github.com/itk80/AmiPi603/releases/tag/v0.2.6
+Firmware-archief SHA-256
+40f19aaa6084367d2dd60eb540fe5cecc48e124b2025dbe5a60bf25043a9bc58
+Studio code GPL-2.0-or-later. wifi34.py is de lees- en schrijfmodule van
+itk80/AmiPi603 v0.2.6 zonder de CLI, onder MPL-2.0. Zie de bijlagen.
