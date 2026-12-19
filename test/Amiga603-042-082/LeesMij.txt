@@ -1,0 +1,117 @@
+Amiga603   /   Control603 0.4.2 en Update603 0.8.2
+OS4.1 FE Update 3 Classic   /   A1200 CM4   /   PAL   /   20-12-2026
+Testuitgave voor de 64 GB AmiPi603 0.2.6-kaart
+
+NIEUW IN UPDATE603 0.8.2
+
+Een vaste download Amiga603.zip voor de hele set. Kies GitHub en de
+regel Amiga603. De pakketversie volgt Update603. De regel eronder in
+het detailvak toont beide actieve versies. Zoeken op Start603, Control603
+of Update603 vindt dezelfde regel. 
+
+START603 0.4.2 - NETWERK
+
+De netwerktest haalt de catalogus op via een vrij tijdelijk RAM-bestand
+en leest de eerste regel terug. RC 23 meldt een lokale schrijffout.
+De test wijzigt geen netwerkvoorkeuren en kan ook via wifi lopen.
+
+NIEUW IN START603 0.4.1 EN UPDATE603 0.8.1
+
+Start603 en Update603 openen de ontwikkelaarsapp AmiPi603Update vanaf
+SYS:Utilities/AmiPi603Update. De knop bovenaan controleert het programma.
+Openen vraagt bevestiging en geeft geen updateopdracht mee. De app kan
+bij openen zelf via GitHub versies ophalen. Bij een ontbrekend bestand
+controleer je het officiele AmiPi603-pakket. In Proef is de knop uit.
+Firmware en drivers zijn geen pakketten in onze app-catalogus.
+
+Start603 houdt Netwerk als tegel. Kies EmuBoot voor bestanden en submappen.
+Een klik op tekst opent een aparte RAM-kopie in SYS:Utilities/NotePad.
+De Editor-tegel opent config.txt direct als RAM-kopie. Iedere kopie krijgt
+een vrije naam. Opslaan in NotePad verandert alleen die kopie. Mogelijke
+wifi-gegevens in RAM zijn prive. Verwijder eigen kopieen na gebruik.
+Tekstbestanden met of zonder extensie worden op inhoud gecontroleerd.
+Binaire data en koppelingen worden overgeslagen. De lijst heeft pijlen
+en Omhoog voor submappen. Open Workbench-map toont de gewone Workbench.
+Het gedrag van Workbench en de standaardprogramma's blijven ongewijzigd.
+
+De oude voorkeur Auto603.aan of Auto603.uit van 0.4 wordt herkend.
+Bij een aparte nieuwe map staat automatisch koppelen eerst uit.
+De map Iconen603-02 bevat 24 optionele Workbench-iconen. De basisset
+behoudt de bestaande programmategels. Er is geen nieuwe driver ingebouwd.
+
+EEN VASTE MAP
+
+Alle programma's en de iconen zitten in Amiga603.zip.
+Op de laptop staat de set in AmigaNet/603PPC.
+Sluit eerdere versies, ook die in AmiDock. Sluit de firmware-updater.
+Controleer of Work:Amiga603 al bestaat. Bewaar een bestaande map eerst
+onder een vrije andere naam. Pak nooit over een bestaande map uit.
+
+Open Amiga603.zip met UnArc. Kies als doel
+Work: en behoud de mappen in het archief. De ZIP maakt Amiga603 zelf.
+Kies niet nog een extra submap. Start niet vanaf de share of in de ZIP.
+
+  Work:Amiga603/Start603     opent het dashboard 0.4.2
+  Work:Amiga603/Update603    opent de updater 0.8.2
+  Work:Amiga603/Programmas   bevat Meter603, Joy603 en JoyCheck2
+
+Oudere updaters ontvangen dezelfde ZIP als Update603-0.8.2.zip.
+Kies daar Download ZIP en pak de hele ZIP met UnArc uit. Naast installeren
+is voor deze bundel met nieuwe mappenstructuur niet geschikt. De oude
+Control603 0.3 in de catalogus van 0.7 is alleen voor oude installaties.
+
+Test eerst beide programma's rechtstreeks vanuit de nieuwe map.
+Controleer de titels en het doelpad. Je oude dockiconen wijzen nog naar
+je oude versie. Koppel pas na een geslaagde test de twee nieuwe iconen
+aan AmiDock. De bestanden zelf blijven in Work:Amiga603.
+
+START603 0.4.2
+
+Nieuw PPC-venster met 13 px tekst, directe knoppen en een lokale keuze
+voor automatisch koppelen. Beide programma's mogen tegelijk open.
+Gebruik een Workbench-scherm van minimaal 800 x 600 met Picasso96.
+Op kleine schermen overlappen de vensters. Ze zijn verplaatsbaar.
+Voor rapporten, joystickmenu en bestandskeuze zijn RexxMast, C:RX
+en de bijbehorende OS4-opdrachten nodig.
+
+Automatisch koppelen staat eerst uit. Schakel dit alleen in op de
+bedoelde kaart. Alleen bij het openen van Start603 wordt gekoppeld.
+Er verandert niets in WBStartup, User-Startup of Startup-Sequence.
+De keuze staat in Auto603.aan of Auto603.uit in de nieuwe map.
+EmuBoot koppelt na bevestiging of opent de bestandenlijst.
+Bootopties biedt de tijdelijke alias EMUBOOT: voor een actieve bootset.
+
+Controle van de bootkaart vraagt SD-driver 1.6 binnen reeks 1, unit 1,
+258048 sectoren van 512 bytes, FAT-velden en CrossDOS. Dat is geen
+meting van de exacte firmwareversie. Laat de firmware-updater dicht.
+CrossDOS kan schrijven. Stop bij een waarschuwing over de schijfgrens.
+Editor gebruikt een RAM-kopie. Houd ROM, wifi-gegevens en rapporten prive.
+Netwerk maakt een rapport in RAM: en test desgewenst HTTPS naar GitHub.
+Een geslaagde verbinding kan over wifi lopen. Geen wijziging van DNS,
+klok, spanning of firmware. Geen nieuwe ethernetdriver meegeleverd.
+
+UPDATE603 0.8.2
+
+Lokaal toont meegeleverde pakketten. Klik GitHub om online te zoeken.
+Deze bron vraagt C:curl en werkende HTTPS-ondersteuning. Bij uitval kan
+de lokale catalogus worden geladen. Proef werkt met aparte kopieen.
+Klik in het zoekveld en typ een naam. X wist zoekterm en updatefilter.
+Klik op een regel voor het pad. Info toont ook de controlesom.
+Open Start603 opent het echte dashboard. Open app-map toont de map
+met het starticoon. DOpus vraagt een draaiend DOpus.1 met ARexx.
+
+De knop Amiga603.zip schrijft naar RAM: en controleert grootte en SHA-256.
+Bewaar een eventuele oudere RAM:Amiga603.zip eerst onder een vrije naam.
+In de lokale catalogus staat geen ZIP. Pak de download handmatig uit.
+De overige drie apps worden na bevestiging bijgewerkt in Programmas.
+Gebruik Herstel voor hun vorige .u603bak. Sluit de doelapp voor wisselen.
+Bij problemen de .u603-bestanden bewaren en eerst de map controleren.
+
+TERUGVAL EN TEST
+
+Sluit beide vensters en open de bewaarde vorige installatie. Verander
+de dockkoppeling desgewenst terug. Deze ZIP wist geen oude installatie.
+Oude voorkeuren, eigen tools en backups blijven in hun oude map.
+Geen ROM, firmware, SDK, persoonlijke gegevens of schijfimage meegeleverd.
+Controleer op echte hardware de vensters, RexxMast, de bootkoppeling,
+de herstart, Workbench, AmiDock, de netwerkroutes en de downloads.

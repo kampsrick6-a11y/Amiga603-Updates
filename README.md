@@ -1,5 +1,24 @@
 # Amiga603-Updates
 
+## [Amiga603.zip downloaden](https://raw.githubusercontent.com/kampsrick6-a11y/Amiga603-Updates/main/v1/Amiga603.zip)
+
+**Eén testpakket voor Work:Amiga603** met Start603 0.4.2, Update603 0.8.2, Meter603, Joy603, JoyCheck2 en 24 optionele Workbench-iconen in Iconen603-02. [LeesMij](test/Amiga603-042-082/LeesMij.txt)
+
+1. Sluit de vorige apps. Bewaar een bestaande map onder een vrije andere naam. Houd eerdere back-ups intact.
+2. Pak Amiga603.zip met UnArc uit naar `Work:` met behoud van mappen. Stop bij een vraag om bestanden te vervangen.
+3. Open `Work:Amiga603/Start603` of `Work:Amiga603/Update603`. Automatisch koppelen staat in een nieuwe map standaard uit.
+
+Update603 0.8.2 toont **GitHub → Amiga603 → Amiga603.zip**. Het pakket volgt de versie van Update603. Oudere updaters halen dezelfde set eenmalig op via **GitHub → Update603 → Download ZIP** onder de naam Update603-0.8.2.zip. Eén download volstaat.
+
+De netwerktest van Start603 gebruikt een tijdelijk bestand in RAM: en leest de cataloguskop terug. Een succesvolle test kan via wifi lopen. Controleer dit nog op de A1200. De experimentele DB9-driver, firmware en de afzonderlijke AmiPi603Update zijn geen onderdeel van dit pakket.
+
+![Update603 0.8.2](test/Amiga603-042-082/Update603.png)
+
+SHA-256 `4e27252695053fec5ddf37fc185600651be56bf9b1ede5fce0f12ae0709d8259`
+
+<details>
+<summary>Archief met eerdere versies</summary>
+
 ## Control603 0.4.1 en Update603 0.8.1
 
 **Beide programma’s staan samen in `Work:Amiga603/`.** De twee volledige ZIP’s bevatten dezelfde bestanden. Kies er één.
@@ -112,3 +131,5 @@ De [testversie van Update603 0.2](test/Update603-0.2/LeesMij.txt) heeft een apar
 [Download Update603-0.2-JoyCheck-2.1.zip](https://raw.githubusercontent.com/kampsrick6-a11y/Amiga603-Updates/main/Update603-0.2-JoyCheck-2.1.zip)
 
 Pak de ZIP uit naast de oude versie en start Update603 in de map Update603-0.2. De meegeleverde JoyCheck2 in Programmas begint op 2.0 om de update naar 2.1 te testen.
+
+</details>
