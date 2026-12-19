@@ -1,5 +1,36 @@
 # Amiga603-Updates
 
+## Control603 0.4 en Update603 0.8 voor AmigaOS 4.1 Classic
+
+**Eén vaste map op Work.** Kies één van de twee ZIP’s. De inhoud is gelijk en de twee programma’s werken samen. De ingepakte grootte verschilt door de volgorde en compressie.
+
+[Download Control603 0.4](https://raw.githubusercontent.com/kampsrick6-a11y/Amiga603-Updates/main/v1/Control603-0.4.zip) · [Download Update603 0.8](https://raw.githubusercontent.com/kampsrick6-a11y/Amiga603-Updates/main/v1/Update603-0.8.zip) · [Installatie, wijzigingen en terugval](test/Amiga603-04-08/LeesMij.txt)
+
+1. Sluit de oude versies en de firmware-updater. Bewaar een eventueel aanwezige map `Work:Amiga603` eerst apart. Laat andere oude installaties staan.
+2. Pak één ZIP met UnArc uit naar **Work:** met behoud van mappen. De ZIP maakt zelf de map Amiga603. Stop als er gevraagd wordt bestanden te vervangen.
+3. Open `Work:Amiga603/Start603` en `Work:Amiga603/Update603`. Controleer in de titels 0.4 en 0.8. Verwijs pas na de test vanuit AmiDock naar deze twee iconen.
+
+**Vanaf 0.7** kies je GitHub → Update603 → Download ZIP. Pak de hele ZIP in RAM: met UnArc uit zoals hierboven. De knop Naast installeren is ongeschikt voor de nieuwe mapindeling. De oude catalogus behoudt de 0.3-helper om bestaande installaties bruikbaar te houden. Update603 0.8 gebruikt een nieuwe catalogus en controleert de versie van het echte Start603-programma.
+
+### Schermen uit de PPC-test
+
+![Start603 0.4 met gesimuleerde bootstatus](test/Amiga603-04-08/Start603.png)
+
+![Update603 0.8 met vijf programma's](test/Amiga603-04-08/Update603.png)
+
+De vensters hebben 13 px tekst, twee 48 × 48-programma-iconen en directe toegang tot de app-map. De updater begint lokaal. Klik GitHub voor de online catalogus. Start603 werkt ook zonder internet. Automatisch koppelen staat aanvankelijk uit. Schakel dit alleen in op de bedoelde A1200 CM4 met AmiPi603 0.2.6 PAL, SD-driver 1.6 en FAT van 126 MiB. CrossDOS kan schrijven. Stop bij een schijfwaarschuwing.
+
+Testversie. De PPC-programma’s zijn in emulatie gecontroleerd met gesimuleerde systeemaanroepen. De echte Workbench, ARexx, de bootkaart, AmiDock en het netwerk vragen nog een praktijktest.
+
+| ZIP | SHA-256 |
+| --- | --- |
+| Control603-0.4.zip | `a809e80d7e4a2252bb6b58e46ee474fdcbd80b82d0359558b8aa1b3c85ee6523` |
+| Update603-0.8.zip | `68ddacb1c35d43631f3e9e89876eca5628dff2071f64849a92089e9c7fb5551e` |
+
+## Archief met eerdere versies
+
+Oudere paden en installatie-instructies hieronder gelden uitsluitend voor de vermelde oude pakketten.
+
 ### Control603 0.3 voor OS4.1 Classic · testversie
 
 [Volledige ZIP](test/Control603-0.3/Control603-0.3.zip) · [Installatie, wijzigingen en terugval](test/Control603-0.3/LeesMij.txt)
