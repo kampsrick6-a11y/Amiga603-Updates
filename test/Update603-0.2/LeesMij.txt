@@ -1,0 +1,12 @@
+Update603 0.2 alpha | AmigaOS 4.1 PPC / Workbench / Picasso96
+Patch voor een aparte kopie van de volledige 0.1-map. Sluit de updater.
+Vervang in de kopie alleen Update603 en voeg Open603.rexx toe.
+Behoud Update603.lock, Update603.info, Proef, Pakketten en Programmas.
+Gebruik GitHub voor de nieuwe catalogus. Proef gebruikt lokale bestanden.
+Open map: Workbench. DOpus: C:RX, ARexx, DOPUS.1. Klik op het pad
+voor de laatste keuze. Starten werkt in de GitHub-stand.
+Let op: Meter603 kan de bestaande installatie in Work:Apps gebruiken.
+JoyCheck2 2.1: alleen A1200 OS4 Classic. Bevestig de hardwaretest.
+Shell: JoyCheck2 A1200. R wist de meting, Esc stopt.
+Testbuild met gesimuleerde OS4-aanroepen. Nog niet getest op hardware.
+Liberation Sans Bold: zie ../font-licence.txt. SHA-256: Brad Conte.
