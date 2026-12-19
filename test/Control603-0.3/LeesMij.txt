@@ -1,0 +1,65 @@
+Control603 0.3   |   19 december 2026   |   testversie voor OS4.1 FE U3
+A1200 / CM4 / PiStorm32-lite / AmiPi603 0.2.6 PAL
+======================================================================
+
+Bijwerken vanuit de originele Control603 0.2
+---------------------------------------------
+Gebruik de ingebouwde Update603-0.7. Controleer de map als je meerdere
+exemplaren hebt. Sluit Start603 zodra Update603 open is. Laat ook de
+officiele firmware-updater dicht. Maak vooraf een eigen reservekopie.
+
+1. Kies GitHub in Update603 0.7. Klik boven de lijst op > voor pagina 2.
+2. Selecteer Control603 0.3 en kies Installeren, dan Bevestigen.
+3. Kies Starten en bevestig. Het PPC-programma staat nu in
+   Update603-0.7/Programmas/Control603. Laat dit daar staan.
+   Verschijnt er geen dialoog, open het programma vanuit die map
+   met Alle bestanden tonen of start het zonder argumenten in de Shell.
+4. Kies Bijwerken. Alleen het originele Control603.rexx van 0.2 wordt
+   vervangen. De vorige versie blijft ernaast staan als Control603.02.
+   Controleer bij een fout de map en bewaar alle bestanden.
+5. Sluit Update603 en open je normale Start603. De titel hoort 0.3
+   te tonen. De oude LeesMij.txt in een bijgewerkte map hoort nog bij 0.2.
+
+Bij een losse updater, aangepaste scripts of een DNS-probleem
+---------------------------------------------------------------
+Pak de volledige ZIP uit in een nieuwe map op Work: naast de oude versie.
+Open Start603 in Control603-0.3. De nieuwe versie is al actief.
+RexxMast moet draaien. Gebruik de eigen meegeleverde Update603.
+Laat de oude map intact. Start slechts een dashboard tegelijk.
+
+Wat verandert
+-------------
+* Kies eenmaal Aan voor automatisch koppelen of Uit voor handmatig.
+  De keuze staat in Auto603.aan of Auto603.uit in de programmamap.
+  Wijzig dit via Auto. Uit koppelt een actief volume niet af.
+* Open na een herstart Start603 om AMIPI603: te koppelen. Het programma
+  wijzigt geen Startup-Sequence, User-Startup of WBStartup. De alias
+  EMUBOOT: blijft optioneel en tijdelijk.
+* De helper controleert installatie, mountbestand, CrossDOS, SD-driver
+  1.6 of hoger binnen reeks 1, unit 1, 258048 sectoren van 512 bytes
+  en velden uit de FAT-bootsector. Dit is geen exacte versiemeting van
+  de firmware. Alleen de bekende 126 MiB-indeling is bedoeld.
+  Een bezette naam blokkeert een nieuwe mount. Start603 controleert
+  daarna config.txt, AmiPi603.img, rom-bppc.bin en overlays/emu68.dtbo.
+* CrossDOS kan schrijven. Bij een waarschuwing over de schijfgrens
+  stoppen en niet schrijven. De editor werkt op een RAM-kopie.
+  Open Start603 niet tijdens een firmware-update. Klok, spanning,
+  netwerkprofielen en config.txt blijven ongemoeid.
+* Systeem > Netwerk maakt een lokaal rapport met klok, interfaces en
+  routes. Test gebruikt optioneel curl naar de GitHub-catalogus.
+  RC 6 wijst op naamomzetting, 28 op een time-out en 60 op controle
+  van het certificaat. Een geslaagde test kan via wifi zijn gegaan.
+  Bewaar het rapport prive. Er wordt geen rapport naar GitHub verstuurd.
+
+Terugval
+--------
+Zet Auto op Uit voor handmatig koppelen. Voor volledige terugval na
+bijwerken sluit je beide programma's, bewaar je Control603.rexx apart
+en kopieer je de originele Control603.02 terug als Control603.rexx.
+Controleer eerst de namen en de versie. Bij de losse ZIP volstaat
+het om de oude map te openen. De terugzetknop van Update603 geldt
+alleen voor de PPC-helper en herstelt het ARexx-script niet.
+
+Getest met PPC-emulatie en gesimuleerde OS4-aanroepen. De Workbench-
+dialoog, ARexx, Ethernet en het koppelen na herstart vragen een echte
+praktijktest. Deze versie bevat geen firmware of SD-driver.

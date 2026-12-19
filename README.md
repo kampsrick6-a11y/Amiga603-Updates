@@ -1,5 +1,17 @@
 # Amiga603-Updates
 
+### Control603 0.3 voor OS4.1 Classic · testversie
+
+[Volledige ZIP](test/Control603-0.3/Control603-0.3.zip) · [Installatie, wijzigingen en terugval](test/Control603-0.3/LeesMij.txt)
+
+Open de meegeleverde Update603 0.7 in de originele Control603 0.2. Sluit Start603. Kies **GitHub → > (pagina 2) → Control603 → Installeren → Bevestigen**, daarna **Starten → Bevestigen → Bijwerken**. Open vervolgens Start603 en kies één keer **Aan**. Na een herstart wordt AMIPI603: dan bij het openen van Start603 gekoppeld. Via **Auto** kun je dit uitzetten. De vorige versie blijft bewaard als Control603.02.
+
+Alleen voor de bekende AmiPi603 0.2.6 PAL-opstelling met SD-driver 1.6 en FAT van 126 MiB. Sluit de firmware-updater. CrossDOS kan schrijven. Stop bij een schijfwaarschuwing. **Systeem → Netwerk** test desgewenst de GitHub-catalogus via de actieve route. PPC-tests geslaagd in simulatie. De praktijktest op de A1200 staat open.
+
+SHA-256 van de volledige ZIP is `425d052922c2d11ed93a5852d5cc0dd2fa28051e9e2a61eee93bd7bff124c7ea`.
+
+### Vorige versie
+
 [Control603 0.2 voor OS4](test/Control603-0.2/Control603-0.2.zip) · [Studio 3.4 firmwaremodule voor Windows](test/Studio34/AmiPi603-Studio-3.4-PAL.zip)
 
 Control603 bevat Update603 0.7, Joy603 0.2, JoyCheck2 2.2 en Meter603 0.4.2. Lees eerst de [testinstructies](test/Control603-0.2/LeesMij.txt). Voor PAL 0.2.6 zijn de bootbestanden en de OS4-drivers twee aparte stappen. Test op een reservekaart met een goede back-up. Zie de [Studio-handleiding](test/Studio34/LeesMij34.txt).
