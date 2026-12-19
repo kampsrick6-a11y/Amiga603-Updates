@@ -1,0 +1,17 @@
+Device = amigappc-sd.device
+Unit = 1
+Flags = 0
+Surfaces = 1
+BlocksPerTrack = 1
+SectorSize = 512
+Reserved = 0
+LowCyl = 0
+HighCyl = 258047
+FileSystem = L:CrossDOSFileSystem
+StackSize = 16384
+Priority = 5
+GlobVec = -1
+DosType = 0x4D534800
+Buffers = 32
+BufMemType = 0
+Mount = 1
