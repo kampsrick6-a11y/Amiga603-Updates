@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -15,13 +15,15 @@ jobs:
       - name: Test update and recovery on temporary files
         working-directory: test/Studio34
         run: |
-          /usr/bin/python3 -m compileall -q .
-          /usr/bin/python3 test34.py
-      - name: Smoke test the panel without disks
+          python -m compileall -q .
+          python test34.py
+      - if: always()
+        name: Smoke test the panel without disks
         working-directory: test/Studio34
         run: |
-          xvfb-run -a /usr/bin/python3 gui34.py
-      - name: Check published PAL package without a card
+          python gui34.py
+      - if: always()
+        name: Check published PAL package without a card
         working-directory: test/Studio34
         run: |
-          /usr/bin/python3 check26.py
+          python check26.py

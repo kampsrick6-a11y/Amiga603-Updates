@@ -2,7 +2,7 @@
 import io, tempfile, zipfile, json
 from pathlib import Path
 from unittest.mock import patch
-import core34 as f, panel34
+import core34 as f
 
 def rejects(fn):
     try:fn()
