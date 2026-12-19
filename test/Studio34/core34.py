@@ -217,3 +217,18 @@ def inspect_system(im):
         data=v.read(item,item.n+1)
         check(len(data)==item.n,'SD-driver niet volledig gelezen.')
     return driver_status(data)
+
+def network_mode(cfg):
+    lines=cfg.decode('utf-8-sig').splitlines()
+    rows=[row.split('#',1)[0].split('=',1)[1].lower().split(',') for row in lines
+          if re.match(r'^\s*dtoverlay\s*=\s*emu68\s*(?:,|$)',row,re.I)]
+    if len(rows)!=1:return 'Onbekend'
+    options={x.strip() for x in rows[0]}
+    if 'wifi-fake' in options:return 'Simulatie'
+    return 'Ethernet' if 'ethernet' in options else 'Wifi'
+
+def report_status(data):
+    check(len(data)<4096 and data.startswith(b'Control603 SD / 1'),'Ongeldig rapport.')
+    m=re.search(rb'(?im)^\s*amigappc-sd\.device\s+(\d+\.\d+)\b',data)
+    check(m,'Geen geladen SD-driver in het rapport herkend.')
+    return 'OS4-rapport   /   SD '+m[1].decode()+('   /   versie klopt' if m[1]==b'1.6' else '   /   controleer de OS4-update')

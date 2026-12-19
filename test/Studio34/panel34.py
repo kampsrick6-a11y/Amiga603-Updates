@@ -54,7 +54,7 @@ def show(root,app=None):
                 mark(package,'2   Gestopt');log('Gestopt. '+value)
         threading.Thread(target=run,daemon=True).start();poll()
     def scan(event=None):
-        mark(card,'1   Kaart');mark(package,'2   PAL-pakket')
+        mark(card,'1   Kaart');mark(package,'2   PAL-pakket');mark(system,'3   OS4-driver')
         state.clear();info.config(state='normal');info.delete('1.0','end')
         try:
             choices=list(map(str,f.detect()));drive.config(values=choices)
@@ -63,12 +63,13 @@ def show(root,app=None):
                 log('Kies een kaart.' if choices else 'Geen kaart. Controleer online kan het driverpakket alvast ophalen.');return
             r=Path(drive.get());ident=f.volume(r);old=f.read(r)
             state.update(root=r,id=ident,old=old)
-            log(f'AMIPI603   {r}     Volume {ident}     |     Kernel   {", ".join(f.kernel(old)) or "onbekend"}')
+            log(f'AMIPI603   {r}     Volume {ident}')
             log('Firmware SHA-256   '+f.sha(old[f.IMG])[:24]+'…')
             version=f.FINGERPRINTS.get(f.sha(old[f.IMG]))
             mark(card,'1   '+(version or 'Onbekend'),bool(version))
             log('PAL-firmware   '+(version or 'onbekend')+'   /   Controleer online of kies de officiele PAL-zip.')
-            log('De OS4-driverversie is niet zichtbaar op deze partitie.')
+            log('Netwerkoptie in config.txt   /   '+f.network_mode(old[f.CFG])+'   /   blijft behouden')
+            log('Gebruik SD-driver lezen voor DH0, een los bestand of een rapport.')
             log('Back-up bevat vier bootbestanden. Gebruik Volledige kopie voor apps en OS4.')
             log('Let op: een gekloonde kaart kan dezelfde volume-ID hebben.')
         except Exception as e:log(str(e))
@@ -82,6 +83,7 @@ def show(root,app=None):
         if path:compare(Path(path))
     def inspect():
         if app and getattr(app,'busy',False):log('Wacht tot de lopende taak klaar is.');return
+        mark(system,'3   Zie bron in log')
         for p in (app.panes if app else []):
             if p.im and not p.im.classic:
                 try:log(p.side+'   /   '+p.im.path.name+'   /   DH0   /   '+f.inspect_system(p.im))
@@ -89,11 +91,13 @@ def show(root,app=None):
         if app and any(p.im and not p.im.classic for p in app.panes):
             log('Dit geldt voor de geopende bron. Controleer na de koude start ook de geladen driver op de Amiga.')
             return
-        path=fd.askopenfilename(parent=w,title='Kies een naar de pc gekopieerde SD-driver',filetypes=[('OS4 SD-driver','amigappc-sd.device'),('Alle','*.*')])
+        path=fd.askopenfilename(parent=w,title='Kies een driver of een SD603-rapport',filetypes=[('Driver of rapport','*.device *.txt'),('Alle','*.*')])
         if path:
             try:
                 p=Path(path);f.check(0<p.stat().st_size<=2*1024**2,'Onverwachte grootte.')
-                log('Los bestand   /   '+f.driver_status(p.read_bytes()))
+                data=p.read_bytes()
+                if p.suffix.lower()=='.txt':log(f.report_status(data))
+                else:log('Los bestand   /   '+f.driver_status(data))
             except Exception as e:log(str(e))
     def compare(path=None):
         mark(package,'2   Controleren...')
@@ -162,7 +166,7 @@ def show(root,app=None):
         def done(dest):
             scan();log('Schrijfcontrole geslaagd. Back-up in '+str(dest))
             if kind=='update':
-                state['zip']=dst;mark(package,'2   FAT gecontroleerd',True);busy(False)
+                state['zip']=dst;mark(package,'2   FAT gecontroleerd',True);mark(system,'3   OS4 nog nodig');busy(False)
                 log('Stap 1 gecontroleerd. Nu de OS4-drivers installeren via '+str(dst))
                 instructions()
             else:log('Alleen de bootset is hersteld. Controleer of de OS4-drivers daarbij passen.')

@@ -25,5 +25,10 @@ def launch():
         win=panel34.show(root)
         win.update_idletasks()
         win.lift()
+    if '--smoke' in sys.argv:
+        root.update()
+        assert any(isinstance(c,tk.Toplevel) and c.winfo_viewable() for c in root.winfo_children())
+        root.destroy()
+        return
     root.mainloop()
 if __name__=='__main__':launch()

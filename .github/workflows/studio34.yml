@@ -22,6 +22,7 @@ jobs:
         working-directory: test/Studio34
         run: |
           python gui34.py
+          python -I -B Studio34.py --smoke
       - if: always()
         name: Check published PAL package without a card
         working-directory: test/Studio34

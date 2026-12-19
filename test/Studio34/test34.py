@@ -78,3 +78,10 @@ with tempfile.TemporaryDirectory() as tmp:
     wrong.write_bytes(make())
     rejects(lambda:f.source26(wrong))
 print('PASS: offline wrong ZIP rejected and SD driver on simulated DH0')
+
+assert 'versie klopt' in f.report_status(b'Control603 SD / 1\namigappc-sd.device 1.6\n')
+assert 'controleer' in f.report_status(b'Control603 SD / 1\namigappc-sd.device 1.5\n')
+rejects(lambda:f.report_status(b'Rubbish'))
+assert f.network_mode(b'dtoverlay=emu68,ppc_enable,ethernet\n')=='Ethernet'
+assert f.network_mode(b'dtoverlay=emu68,ppc_enable\n# ethernet\ndtparam=wifi_psk=test123')=='Wifi'
+print('PASS: network flags and Control603 report')
