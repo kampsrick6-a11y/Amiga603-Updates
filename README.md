@@ -12,6 +12,12 @@
 
 **Vanaf 0.7** kies je GitHub → Update603 → Download ZIP. Pak de hele ZIP in RAM: met UnArc uit zoals hierboven. De knop Naast installeren is ongeschikt voor de nieuwe mapindeling. De oude catalogus behoudt de 0.3-helper om bestaande installaties bruikbaar te houden. Update603 0.8 gebruikt een nieuwe catalogus en controleert de versie van het echte Start603-programma.
 
+### Pictogrammen van 48 × 48
+
+[Start603.info](https://raw.githubusercontent.com/kampsrick6-a11y/Amiga603-Updates/main/test/Amiga603-04-08/Start603.info) · [Update603.info](https://raw.githubusercontent.com/kampsrick6-a11y/Amiga603-Updates/main/test/Amiga603-04-08/Update603.info)
+
+Deze twee pictogrammen zitten al in beide ZIP’s. De losse exemplaren zijn beschikbaar voor een testkopie. Bewaar bestaande aangepaste .info-bestanden en ToolTypes.
+
 ### Schermen uit de PPC-test
 
 ![Start603 0.4 met gesimuleerde bootstatus](test/Amiga603-04-08/Start603.png)
