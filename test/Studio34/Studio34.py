@@ -10,7 +10,8 @@ def launch():
     root=tk.Tk()
     if (here/'Studio.py').is_file() and (here/'bootcheck.py').is_file():
         import Studio
-        sys.modules['fwpanel']=panel34
+        import types
+        sys.modules['fwpanel']=types.SimpleNamespace(show=lambda parent:panel34.show(parent,app))
         app=Studio.App(root)
         root.title('AmiPi603 Studio 3.4   /   PAL   /   CM4')
         def display(parent):

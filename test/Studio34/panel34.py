@@ -5,14 +5,24 @@ import queue,threading,os
 from pathlib import Path
 import core34 as f
 
-def show(root):
+def show(root,app=None):
     w=tk.Toplevel(root,bg='#edf3f9')
     w.title('AmiPi603 Studio 3.4   /   Firmware PAL')
     if root.state()!='withdrawn':w.transient(root)
     w.grab_set()
     def title(s):
         tk.Label(w,text=s,anchor='w',font=('Segoe UI',13,'bold'),bg='#10263f',fg='white',padx=20,pady=14).pack(fill='x')
-    title('Firmware   /   PAL                                         v0.2.6   CM4')
+    title('AmiPi603 Studio   /   3.4                       PAL  0.2.6     CM4')
+    steps=tk.Frame(w,bg='#edf3f9');steps.pack(fill='x',padx=16,pady=(12,0))
+    def tile(name):
+        x=tk.Label(steps,text=name,bg='#dce8f3',fg='#264865',font=('Segoe UI',10,'bold'),padx=12,pady=9)
+        x.pack(side='left',expand=True,fill='x',padx=2)
+        return x
+    card=tile('1   Kaart')
+    package=tile('2   PAL-pakket')
+    system=tile('3   OS4-driver')
+    def mark(tile,text,done=False):
+        tile.configure(text=text,bg='#d4f1e7' if done else '#dce8f3',fg='#00604b' if done else '#264865')
     bar=tk.Frame(w,bg=w['bg']);bar.pack(fill='x',padx=16,pady=12)
     drive=ttk.Combobox(bar,state='readonly',width=12);drive.pack(side='left')
     info=tk.Text(w,width=86,height=16,relief='flat',padx=14,pady=12,font=('Segoe UI',10),wrap='word',fg='#142d48')
@@ -40,9 +50,11 @@ def show(root):
             if q.empty():w.after(100,poll);return
             ok,value=q.get();busy(False)
             if ok:finish(value)
-            else:log('Gestopt. '+value)
+            else:
+                mark(package,'2   Gestopt');log('Gestopt. '+value)
         threading.Thread(target=run,daemon=True).start();poll()
     def scan(event=None):
+        mark(card,'1   Kaart');mark(package,'2   PAL-pakket')
         state.clear();info.config(state='normal');info.delete('1.0','end')
         try:
             choices=list(map(str,f.detect()));drive.config(values=choices)
@@ -53,7 +65,9 @@ def show(root):
             state.update(root=r,id=ident,old=old)
             log(f'AMIPI603   {r}     Volume {ident}     |     Kernel   {", ".join(f.kernel(old)) or "onbekend"}')
             log('Firmware SHA-256   '+f.sha(old[f.IMG])[:24]+'…')
-            log('Versie onbekend. Kies Controleer online voor vergelijking met PAL-releases.')
+            version=f.FINGERPRINTS.get(f.sha(old[f.IMG]))
+            mark(card,'1   '+(version or 'Onbekend'),bool(version))
+            log('PAL-firmware   '+(version or 'onbekend')+'   /   Controleer online of kies de officiele PAL-zip.')
             log('De OS4-driverversie is niet zichtbaar op deze partitie.')
             log('Back-up bevat vier bootbestanden. Gebruik Volledige kopie voor apps en OS4.')
             log('Let op: een gekloonde kaart kan dezelfde volume-ID hebben.')
@@ -63,16 +77,37 @@ def show(root):
         mb.showinfo('Stap 2   /   AmigaOS 4.1', 'Kopieer Drivers026.zip naar de Amiga via je share of USB.\nPak uit op Work: en open een Shell in Drivers026.\n\nExecute Update-AmiPi603\n\nLet op eventuele kopieerfouten. Schakel daarna helemaal uit en weer in.\nControleer met   Version amigappc-sd.device\nVerwacht 1.6. Test daarna pas EmuBoot en ethernet.\n\nEen bootback-up op de laptop herstelt geen OS4-drivers.',parent=w)
     def folder():
         if state.get('zip'):os.startfile(str(state['zip'].parent))
-    def compare():
+    def local():
+        path=fd.askopenfilename(parent=w,title='Officiele AmiPi603-0.2.6-pal.zip',filetypes=[('PAL-pakket','*.zip')])
+        if path:compare(Path(path))
+    def inspect():
+        if app and getattr(app,'busy',False):log('Wacht tot de lopende taak klaar is.');return
+        for p in (app.panes if app else []):
+            if p.im and not p.im.classic:
+                try:log(p.side+'   /   '+p.im.path.name+'   /   DH0   /   '+f.inspect_system(p.im))
+                except Exception as e:log(str(e))
+        if app and any(p.im and not p.im.classic for p in app.panes):
+            log('Dit geldt voor de geopende bron. Controleer na de koude start ook de geladen driver op de Amiga.')
+            return
+        path=fd.askopenfilename(parent=w,title='Kies een naar de pc gekopieerde SD-driver',filetypes=[('OS4 SD-driver','amigappc-sd.device'),('Alle','*.*')])
+        if path:
+            try:
+                p=Path(path);f.check(0<p.stat().st_size<=2*1024**2,'Onverwachte grootte.')
+                log('Los bestand   /   '+f.driver_status(p.read_bytes()))
+            except Exception as e:log(str(e))
+    def compare(path=None):
+        mark(package,'2   Controleren...')
         state['ready']=False
         state.pop('zip',None)
         old=state.get('old')
-        log('GitHub   /   Officieel PAL-pakket en SHA-256 controleren…')
+        log(('Lokaal' if path else 'GitHub')+'   /   Officieel PAL-pakket en SHA-256 controleren…')
         def work():
-            target=f.release(f.TARGET)
+            target=f.source26(path)
             dst=f.export_drivers(target)
             known={f.TARGET:target[f.IMG]}
-            if old and old[f.IMG]!=target[f.IMG]:
+            if old and f.sha(old[f.IMG]) in f.FINGERPRINTS:
+                known[f.FINGERPRINTS[f.sha(old[f.IMG])]]=old[f.IMG]
+            elif old and not path:
                 for v in f.VERSIONS[1:]:
                     try:
                         if v not in cache:cache[v]=f.release(v)[f.IMG]
@@ -83,6 +118,7 @@ def show(root):
         def finish(res):
             target,dst,known=res
             state.update(package=target,zip=dst)
+            mark(package,'2   PAL geverifieerd',True)
             log('PAL 0.2.6 gecontroleerd. OS4-stap voorbereid in '+str(dst))
             log('Driverpakket bevat de SD-driver 1.6. Installatie op de Amiga nog niet gecontroleerd.')
             try:
@@ -102,6 +138,7 @@ def show(root):
             finally:busy(False)
         job(work,finish)
     def action(kind):
+        if app and getattr(app,'busy',False):log('Wacht tot de lopende taak klaar is.');return
         if 'old' not in state:return
         r,i,d=state['root'],state['id'],state['old']
         if kind=='backup':
@@ -119,11 +156,13 @@ def show(root):
             new=state['new'];label='Stap 1 van 2   /   Firmware 0.2.6 PAL installeren'
         names=[k for k in f.FILES if d[k]!=new[k]]
         if not names:log('Geen wijziging nodig.');return
+        if app and app.disks():
+            log('Sluit eerst de SD-kaart in de Studio-panelen. Open daarna Firmware opnieuw.');return
         if not mb.askyesno('Schrijven naar SD-kaart',f'{label} op AMIPI603 {r} ({i})?\n\n'+ '\n'.join(names)+'\n\nEerst wordt een lokale back-up gemaakt. Laat de kaart zitten. De OS4-drivers veranderen niet mee. Controleer of de volledige back-up klaar is en dit de PAL-reservekaart is.',parent=w,default='no'):return
         def done(dest):
             scan();log('Schrijfcontrole geslaagd. Back-up in '+str(dest))
             if kind=='update':
-                state['zip']=dst;busy(False)
+                state['zip']=dst;mark(package,'2   FAT gecontroleerd',True);busy(False)
                 log('Stap 1 gecontroleerd. Nu de OS4-drivers installeren via '+str(dst))
                 instructions()
             else:log('Alleen de bootset is hersteld. Controleer of de OS4-drivers daarbij passen.')
@@ -134,6 +173,7 @@ def show(root):
         state['ready']=False
         job(write,done)
     btn(bar,'Opnieuw scannen',scan);btn(bar,'Controleer online',compare)
+    btn(bar,'Lokale ZIP',local);btn(bar,'SD-driver lezen',inspect)
     btn(row,'Bootback-up',lambda:action('backup'))
     btn(row,'Herstellen…',lambda:action('restore'))
     update=btn(row,'Stap 1  /  Firmware…',lambda:action('update'),'#00745d')

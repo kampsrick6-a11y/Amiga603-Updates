@@ -63,3 +63,18 @@ with tempfile.TemporaryDirectory() as t:
     f.install(root,'ABCD',new,f.restore_data(new,old),back,ident)
     assert f.read(root)==old
 print('PASS: PAL, digest, manifest, SD 1.6, driver ZIP, ROM, wifi, backup, rollback and restore')
+
+from types import SimpleNamespace
+class Fake:
+    classic=False
+    def volume(self,i):assert i==0;return self
+    def __enter__(self):return self
+    def __exit__(self,*args):pass
+    def find(self,t):return SimpleNamespace(name=t[-1],kind='Bestand',n=30)
+    def read(self,x,n):return b'amigappc-sd.device 1.5'.ljust(30)
+assert '1.5' in f.inspect_system(Fake())
+with tempfile.TemporaryDirectory() as tmp:
+    wrong=Path(tmp)/'fake.zip'
+    wrong.write_bytes(make())
+    rejects(lambda:f.source26(wrong))
+print('PASS: offline wrong ZIP rejected and SD driver on simulated DH0')

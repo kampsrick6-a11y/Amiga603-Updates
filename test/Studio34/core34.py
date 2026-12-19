@@ -180,3 +180,40 @@ def install(root,identity,old,new,base=BASE,identify=volume):
                 if identify(root)==identity: f.unlink(missing_ok=True)
             except (OSError,ValueError): pass
     return dest
+
+PAL_DIGEST='sha256:40f19aaa6084367d2dd60eb540fe5cecc48e124b2025dbe5a60bf25043a9bc58'
+SD_HASH='145d437bdc57786ff4e55c5594c4ac0a13bf97dfda5b62ef24e24b6b65f15137'
+FINGERPRINTS={
+    '02bb46191d5d2c4c307b86c11a24951c9879c9b13c6a87be13fa1abfa34cffb4':'0.2.4',
+    'ce392a6891731a1aaed5917e22204dca89dab09ff0a0e365e2eb34617149ea38':'0.2.5',
+    '2e32a8ad79faafb91671204563cca9ed2e7059004d897a64f6c7e165d6790421':'0.2.6',
+}
+def source26(path=None):
+    if path is None:
+        url,digest=asset(TARGET)
+        check(digest==PAL_DIGEST,'Release gewijzigd. Geen installatie. Controleer het nieuwe pakket afzonderlijk.')
+        blob=get(url,64*1024**2)
+    else:
+        check(path.is_file() and 0<path.stat().st_size<=64*1024**2,'Geen geldig ZIP-bestand.')
+        blob=path.read_bytes()
+    target=unpack(blob,PAL_DIGEST)
+    check(FINGERPRINTS.get(sha(target[IMG]))==TARGET and sha(target[DRIVERS[1]])==SD_HASH,'Onbekende firmware of SD-driver.')
+    return target
+
+def driver_status(data):
+    if sha(data)==SD_HASH:return 'SD 1.6   /   exacte overeenkomst met PAL 0.2.6'
+    m=re.search(rb'amigappc-sd\.device (\d{1,3}\.\d{1,3})\b',data)
+    return ('SD '+m[1].decode() if m else 'Onbekende SD-driver')+'   /   geen overeenkomst met de geteste versie'
+
+def inspect_system(im):
+    check(not im.classic,'Kies een OS4-image of SD-kaart.')
+    with im.volume(0) as v:
+        full=()
+        for name in ('Kickstart','amigappc-sd.device'):
+            item=v.find(full+(name,))
+            check(item,'Kickstart/amigappc-sd.device ontbreekt op DH0.')
+            full+=(item.name,)
+        check(item.kind=='Bestand' and 0<item.n<=2*1024**2,'Onverwacht driverbestand.')
+        data=v.read(item,item.n+1)
+        check(len(data)==item.n,'SD-driver niet volledig gelezen.')
+    return driver_status(data)
