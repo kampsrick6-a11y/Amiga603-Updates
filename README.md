@@ -1,6 +1,36 @@
 # Amiga603-Updates
 
-## Control603 0.4 en Update603 0.8 voor AmigaOS 4.1 Classic
+## Control603 0.4.1 en Update603 0.8.1
+
+**Beide programma’s staan samen in `Work:Amiga603/`.** De twee volledige ZIP’s bevatten dezelfde bestanden. Kies er één.
+
+[Download Update603 0.8.1](https://raw.githubusercontent.com/kampsrick6-a11y/Amiga603-Updates/main/v1/Update603-0.8.1.zip) · [Download Control603 0.4.1](https://raw.githubusercontent.com/kampsrick6-a11y/Amiga603-Updates/main/v1/Control603-0.4.1.zip) · [LeesMij](test/Amiga603-041-081/LeesMij.txt)
+
+1. Kies in Update603 0.8 **GitHub → Update603 → Download ZIP**. Controleer of 0.8.1 wordt aangeboden. Sluit de vorige apps en de firmware-updater.
+2. Bewaar de bestaande map `Work:Amiga603` apart. Pak de volledige ZIP met UnArc uit naar `Work:` met behoud van mappen. Stop bij een vraag om bestanden te vervangen.
+3. Open `Work:Amiga603/Start603` en `Work:Amiga603/Update603`. Automatisch koppelen staat in een nieuwe map standaard uit. De bestaande keuze uit 0.4 is compatibel.
+
+**EmuBoot** toont tekstbestanden en submappen op AMIPI603. Klik op een tekstbestand voor een nieuwe RAM-kopie in NotePad. De tegel Editor opent config.txt op dezelfde manier. De gewone Workbench-map blijft bereikbaar. Bewaar wifi-gegevens privé. Stop bij schijfwaarschuwingen.
+
+**AmiPi603Update** opent na bevestiging de afzonderlijke [updater van de ontwikkelaar](https://github.com/itk80/AmiPi603/blob/v0.2.6/docs/INSTALL.md#updating-from-amigaos-amipi603update) in `SYS:Utilities`. De knop zit in beide programma’s. Firmware en drivers worden alleen door die updater beheerd. Start de updater één keer en sluit de booteditor vooraf.
+
+[24 Workbench-iconen](https://raw.githubusercontent.com/kampsrick6-a11y/Amiga603-Updates/main/v1/Iconen603-02-Workbench.zip) · [Voorbeeld](test/Amiga603-041-081/Iconen.png)
+
+De losse set bevat Disk.info, Map.info, Start603.info en Update603.info in 32, 40 en 48 px, licht en donker. Pak apart uit op RAM:. Bewaar originele .info-bestanden en ToolTypes. Er verandert niets automatisch aan bestaande pictogrammen.
+
+Testversies voor de A1200 CM4 met AmiPi603 0.2.6 PAL. De programma’s zijn in PowerPC-emulatie met gesimuleerde systeemaanroepen getest. Praktijktests op de Amiga zijn nog nodig. De experimentele DB9-driver maakt geen deel uit van de ZIP’s.
+
+![Start603 0.4.1](test/Amiga603-041-081/Start603.png)
+![EmuBoot met voorbeeldgegevens](test/Amiga603-041-081/EmuBoot.png)
+![Update603 0.8.1](test/Amiga603-041-081/Update603.png)
+
+| Bestand | SHA-256 |
+| --- | --- |
+| Update603-0.8.1.zip | `c167952382e34d8e847185000fff99f22f12a82b35eec227c57b206aa1ba6405` |
+| Control603-0.4.1.zip | `aa017e9de64e4843921531d7dc349b89b71334bb53e21e9e3029e8401d23dbac` |
+| Iconen603-02-Workbench.zip | `c2396b1b38766beae940cd583aebb9e0eb1a79f70e6dd8670ba9cda515ad4027` |
+
+## Vorige testversie • Control603 0.4 en Update603 0.8 voor AmigaOS 4.1 Classic
 
 **Eén vaste map op Work.** Kies één van de twee ZIP’s. De inhoud is gelijk en de twee programma’s werken samen. De ingepakte grootte verschilt door de volgorde en compressie.
 
@@ -10,7 +40,7 @@
 2. Pak één ZIP met UnArc uit naar **Work:** met behoud van mappen. De ZIP maakt zelf de map Amiga603. Stop als er gevraagd wordt bestanden te vervangen.
 3. Open `Work:Amiga603/Start603` en `Work:Amiga603/Update603`. Controleer in de titels 0.4 en 0.8. Verwijs pas na de test vanuit AmiDock naar deze twee iconen.
 
-**Vanaf 0.7** kies je GitHub → Update603 → Download ZIP. Pak de hele ZIP in RAM: met UnArc uit zoals hierboven. De knop Naast installeren is ongeschikt voor de nieuwe mapindeling. De oude catalogus behoudt de 0.3-helper om bestaande installaties bruikbaar te houden. Update603 0.8 gebruikt een nieuwe catalogus en controleert de versie van het echte Start603-programma.
+Gebruik voor oudere versies de rechtstreekse ZIP-links hierboven. De online catalogus biedt de nieuwste uitgave aan.
 
 ### Pictogrammen van 48 × 48
 
