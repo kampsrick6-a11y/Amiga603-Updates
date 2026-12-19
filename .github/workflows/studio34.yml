@@ -12,19 +12,26 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Extract both delivery archives
+        run: |
+          python -m zipfile -t test/Control603-0.2/Control603-0.2.zip
+          python -m zipfile -e test/Control603-0.2/Control603-0.2.zip checked
+          python -m zipfile -t test/Studio34/AmiPi603-Studio-3.4-PAL.zip
+          python -m zipfile -e test/Studio34/AmiPi603-Studio-3.4-PAL.zip checked
+          python -c "from pathlib import Path as P; import zipfile; assert P('test/Control603-0.2/Control603.rexx').read_text()==P('checked/Control603/Control603.rexx').read_text(); assert all((P('test/Studio34')/p.name).read_text(encoding='utf8')==p.read_text(encoding='utf8') for p in P('checked/Studio34').glob('*.py'))"
       - name: Test update and recovery on temporary files
-        working-directory: test/Studio34
+        working-directory: checked/Studio34
         run: |
           python -m compileall -q .
           python test34.py
       - if: always()
         name: Smoke test the panel without disks
-        working-directory: test/Studio34
+        working-directory: checked/Studio34
         run: |
           python gui34.py
           python -I -B Studio34.py --smoke
       - if: always()
         name: Check published PAL package without a card
-        working-directory: test/Studio34
+        working-directory: checked/Studio34
         run: |
           python check26.py

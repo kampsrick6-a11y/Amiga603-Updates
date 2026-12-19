@@ -1,0 +1,70 @@
+Amiga603 Control Center 0.2  |  OS4.1 Classic  |  A1200 CM4 PAL
+Experimentele ARexx-uitgave. Nog niet uitgevoerd op echte hardware.
+
+Pak Control603 en Control603.info uit naar Work:Apps. Zet RexxMast aan.
+Dubbelklik op Start603 of open een Shell en voer uit
+ CD Work:Apps/Control603
+ RX Control603.rexx
+Gebruik de lokale map op Work:. Start slechts een exemplaar.
+De menu's gebruiken RequestChoice. Kies steeds de laatste knop om terug te gaan.
+
+Studio 3.4 op de laptop
+Na de koude start kies je Systeem en SD-rapport. Kopieer RAM:SD603-N.txt
+naar de pc voordat je de Amiga uitzet. Kies SD-driver lezen in Studio
+zonder geopende image om het rapport te controleren. Het rapporteert
+de driverversie, geen firmware, netwerkadressen of volledige identiteit.
+Controleer of het rapport van de juiste kaart en de laatste start is.
+
+Eerste test op 0.2.4 of 0.2.5
+Open EmuBoot en kies Controle. De oude driver hoort te worden geweigerd.
+Gebruik desgewenst Systeem en Joystick. Geen automatische firmware-updates.
+De bijgeleverde PPC-programma's komen uit Update603 0.6, JoyCheck2 2.2,
+Joy603 0.1 en Meter603 0.4.2. Ze staan in de eigen map van deze test.
+Sluit JoyCheck voor je de mapper start. De mapper is voor Hurrican in
+een venster met toetsenbordbediening, geen AmigaInput-driver.
+Apps / Spel opent de bestandskiezer. Kies alleen een vertrouwd spel dat
+je normaal via Workbench opent. Bevestig het getoonde pad.
+Het menu heeft nog geen automatische profielen of eigen AmigaInput-driver.
+GitHub.start is weggelaten. Klik in Update603 zelf op GitHub voor updates.
+Sluit de tools voor je ze bijwerkt. Gebruik eerdere back-ups alleen in
+de oorspronkelijke installatie. Het dashboard start de eigen exemplaren.
+
+EmuBoot op de reservekaart
+Maak eerst een volledige kopie op de pc. Laat de hoofdkaart intact.
+Versie 0.2.5 en ouder tonen alleen de Amiga-partitie aan de PPC.
+De eenmalige overstap naar 0.2.6 omvat firmware EN nieuwe drivers.
+Gebruik het officiele PAL-pakket en de instructies voor bestaande kaarten.
+Eerst amipi603-update-boot.py op de pc, daarna Update-AmiPi603 onder OS4.
+Schakel na het bijwerken volledig uit en weer in.
+https://github.com/itk80/AmiPi603/releases/tag/v0.2.6
+https://github.com/itk80/AmiPi603/blob/v0.2.6/docs/INSTALL.md
+Gebruik geen oude updater die alleen AmiPi603.img vervangt voor deze test.
+
+Controle gebruikt Version en kijkt naar CrossDOS. Bevestig zelf de firmware
+en partitiegrootte. De mountlijst is uitsluitend voor de officiele kaart
+met 126 MiB FAT32 (258048 sectoren van 512 bytes, MBR type 0x0C).
+De firmware presenteert via unit 1 een eigen bereik vanaf sector 0.
+Tel de fysieke startsector 2048 dus NIET op bij LowCyl. Unit 0 blijft
+voor de Amiga RDB. Deze app verandert geen DOSDrivers of Startup-Sequence.
+Nooit formatteren of initialiseren. Stop bij twijfel, een afwijkende kaart
+of onverwachte schijfmelding. De release notes noemen een mogelijke
+waarschuwing 'Volume exceeds end of disk'. Controleer eerst de geometrie.
+De officiele updater leest de grootte dynamisch uit de firmware.
+Gebruik diens koppeling bij een afwijkende grootte, niet onze mountlijst.
+
+Als AMIPI603: al aanwezig is controleert de app vier bestandsnamen.
+Kies anders Koppelen en bevestig alleen de bekende standaardindeling.
+De mount gebruikt CrossDOS en is NIET tegen schrijven beveiligd.
+Map opent het echte volume. Alias maakt EMUBOOT: tot de herstart.
+Gebruik geen gelijknamige andere volumes. Start niet tegelijk met een updater.
+Editor kopieert config.txt naar RAM: en vergelijkt beide bestanden.
+Wijzig alleen de kopie. Er is geen terugschrijffunctie in deze test.
+De kopie bevat mogelijk wifi-gegevens. Niet delen en na gebruik verwijderen.
+Back-up bewaart config.txt, AmiPi603.img, rom-bppc.bin en overlays/emu68.dtbo
+in Work:BootBackup-N. Een geldige kopie heeft GECONTROLEERD.txt.
+Dit is geen volledige image. Geen ROM of backup naar GitHub sturen.
+Doctor schrijft lokaal naar RAM:Doctor603-N.txt. Geen automatische upload.
+
+Zie Update603-0.6/LeesMij.txt, Joy603.txt en font-licence.txt voor de apps.
+Mountparameters naar de officiele OS4-updater in tools/update/AmiPi603Update.c.
+https://github.com/itk80/AmiPi603/blob/v0.2.6/docs/RELEASE.md

@@ -1,0 +1,6 @@
+FailAt 20
+If NOT EXISTS Boot603/AMIPI603
+ Echo "Start vanuit de map Control603."
+ Quit 10
+EndIf
+C:RX Control603.rexx
