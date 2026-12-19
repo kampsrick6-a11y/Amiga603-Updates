@@ -1,0 +1,27 @@
+name: Studio 3.4 PAL test
+on:
+  push:
+    branches: [studio34-pal-test]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test update and recovery on temporary files
+        working-directory: test/Studio34
+        run: |
+          /usr/bin/python3 -m compileall -q .
+          /usr/bin/python3 test34.py
+      - name: Smoke test the panel without disks
+        working-directory: test/Studio34
+        run: |
+          xvfb-run -a /usr/bin/python3 gui34.py
+      - name: Check published PAL package without a card
+        working-directory: test/Studio34
+        run: |
+          /usr/bin/python3 check26.py
